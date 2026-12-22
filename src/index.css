@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #080808;
+  --color-charcoal: #111111;
+  --color-surface: #141416;
+  --color-electric-purple: #8b5cf6;
+  --color-vibrant-blue: #3b82f6;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #080808;
+  --bg-secondary: #111111;
+  --accent-purple: #8b5cf6;
+  --accent-blue: #3b82f6;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(139, 92, 246, 0.35);
+}
+
+html {
+  background-color: #080808;
+  color: #f5f5f7;
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  background-color: #080808;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle editorial film grain for rich dark surface depth */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle radial dot grid used behind hero and contact sections */
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 38%, #60a5fa 78%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-animated {
+  background: linear-gradient(
+    90deg,
+    #c4b5fd 0%,
+    #8b5cf6 25%,
+    #3b82f6 50%,
+    #60a5fa 75%,
+    #c4b5fd 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGradient 6s linear infinite;
+}
+
+@keyframes shimmerGradient {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 28, 0.72) 0%,
+    rgba(14, 14, 17, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.glass-card-hover {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.38);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.8),
+    0 0 36px -12px rgba(139, 92, 246, 0.25);
+}
+
+/* Primary glowing gradient button */
+.btn-primary-glow {
+  position: relative;
+  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #2563eb 100%);
+  box-shadow:
+    0 10px 30px -10px rgba(124, 58, 237, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    filter 240ms ease;
+}
+
+.btn-primary-glow:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 38px -10px rgba(99, 102, 241, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary-glow:active {
+  transform: translateY(0);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.55);
+}
+
+/* Soft floating animation for hero badges */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float-1 {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+.animate-float-2 {
+  animation: floatSlow 6.1s ease-in-out 0.8s infinite;
+}
+.animate-float-3 {
+  animation: floatSlow 5.6s ease-in-out 1.6s infinite;
+}
+
+/* Bottom feather mask so cutout photos dissolve gracefully into obsidian background */
+.portrait-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, black 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 76%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-1,
+  .animate-float-2,
+  .animate-float-3,
+  .text-gradient-animated {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
